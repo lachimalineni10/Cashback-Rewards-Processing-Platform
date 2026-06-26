@@ -1,0 +1,11 @@
+Gold customers receive 10% cashback on eligible purchases.
+
+Silver customers receive 5% cashback on eligible purchases.
+
+Bronze customers receive 2% cashback on eligible purchases.
+
+The maximum cashback per transaction is ₹500.
+
+Cashback is credited within 48 hours after successful transaction settlement.
+
+Transactions that are refunded or cancelled are not eligible for cashback rewards.

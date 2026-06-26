@@ -1,0 +1,43 @@
+---
+description: Cashback & Rewards Platform — project context, stack, and phased plan
+alwaysApply: true
+---
+
+# Cashback & Rewards Processing Platform 2.0
+
+## Goal
+Production-grade loyalty/rewards platform over ~3 months. User focuses on **backend**; AI scaffolds **Angular frontend** while user runs UI locally and learns basics.
+
+## Stack (confirmed)
+- **Frontend:** Angular 18+ (standalone), Angular Material or PrimeNG, HttpClient + JWT interceptor, route guards (User/Admin)
+- **Backend:** FastAPI, PostgreSQL, Alembic, JWT + refresh tokens, RBAC
+- **Later phases:** Redis (cache, rate limit), RabbitMQ (async workers), Docker Compose, AWS (EC2, RDS, S3, CloudWatch), GitHub Actions CI/CD
+- **AI/ML (Phase 3):** Rule-based fraud + pandas/sklearn recommendations first
+
+## Repo layout
+```
+backend/          # FastAPI
+frontend/         # Angular
+workers/          # RabbitMQ consumers (may start inside backend)
+docker/
+docker-compose.yml
+```
+
+## Division of work
+- **User:** FastAPI, DB, Redis, RabbitMQ, workers, tests, Docker, AWS, CI/CD
+- **AI:** Angular UI scaffold, API wiring, polish; explain components/routing/services/interceptors on request
+
+## Phased plan
+1. **Month 1:** Auth + transactions MVP, Docker, pytest, CI — tag `phase-1`
+2. **Month 2:** RabbitMQ rewards, wallet, redemption, notifications, Redis — tag `phase-2`
+3. **Month 3:** Admin analytics, fraud/recommendations, AWS deploy, 80%+ coverage — tag `phase-3`
+
+## Current status
+- **Phase:** Pre Week 1 (scaffold not started)
+- **Next step:** Week 1 — backend + Angular auth MVP + Docker Compose
+
+## Conventions
+- Monolith first; extract workers/services incrementally
+- One GitHub commit/tag per phase for interview narrative
+- 80%+ test coverage target by end; pytest for backend
+- Keep diffs focused; match existing patterns in each area
